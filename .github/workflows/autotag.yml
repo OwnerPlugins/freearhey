@@ -1,11 +1,11 @@
 name: Create Tag and Release on Version Change
 
 on:
-  push:
-    paths:
-      - usr/lib/enigma2/python/Plugins/Extensions/freearhey/__init__.py
-    branches:
-      - main
+  # push:
+    # paths:
+      # - usr/lib/enigma2/python/Plugins/Extensions/freearhey/__init__.py
+    # branches:
+      # - main
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
