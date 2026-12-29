@@ -1,0 +1,11 @@
+# Reviewed translations for "it": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "Exit"
+msgstr "Esci"
+
+msgid "Search"
+msgstr "Cerca"
