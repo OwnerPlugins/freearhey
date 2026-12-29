@@ -5,7 +5,7 @@ from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 import gettext
 import os
-__version__ = "3.2"
+__version__ = "3.3"
 PluginLanguageDomain = 'freearhey'
 PluginLanguagePath = 'Extensions/freearhey/locale'
 

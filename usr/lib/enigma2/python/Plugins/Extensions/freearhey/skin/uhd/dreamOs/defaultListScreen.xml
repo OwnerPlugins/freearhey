@@ -1,9 +1,9 @@
 <screen name="freearhey" position="center,center" size="2560,1440" title="..::freearhey::.." flags="wfNoBorder">
-	<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/main.png" position="0,0" size="2560,1440" scale="stretch" zPosition="1" alphatest="blend" />
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/icon.png" position="1867,322" size="600,600" scale="stretch" zPosition="4" alphatest="on" transparent="1" />
+	<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/main_2560x1440_opaque.png" position="0,0" size="2560,1440" scale="stretch" zPosition="1" alphatest="off" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/icon_600x600.png" position="1867,322" size="600,600" scale="stretch" zPosition="4" alphatest="on" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/plugin.png" position="294,35" size="214,94" scale="stretch" zPosition="5" alphatest="blend" transparent="0" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/PayPal.png" position="1643,1163" size="208,100" scale="stretch" zPosition="5" alphatest="on" />
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/qr-code.png" position="1652,966" size="187,187" scale="stretch" zPosition="2" alphatest="on" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/qr-code_187x187.png" position="1652,966" size="187,187" scale="stretch" zPosition="2" alphatest="off" />
     <widget name="title" position="526,39" size="1059,83" font="Regular; 51" halign="left" valign="center" foregroundColor="#ffff00" backgroundColor="black" transparent="1" zPosition="3" />
     <widget name="category" position="298,140" size="1291,80" zPosition="3" backgroundColor="#30000000" transparent="1" font="Regular; 43" halign="center" foregroundColor="#f4b700" />
     <widget name="name" position="298,218" size="1294,80" font="Regular;40" halign="center" valign="center" foregroundColor="yellow" backgroundColor="#202020" transparent="1" zPosition="5" />

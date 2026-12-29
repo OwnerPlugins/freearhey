@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='3.2'
-changelog='\nSome Fix\n'
+version='3.3'
+changelog='Fixed flickering on OpenPLi: opaque backgrounds already in the right size'
 
 TMPPATH=/tmp/freearhey-install
 FILEPATH=/tmp/freearhey-main.tar.gz
