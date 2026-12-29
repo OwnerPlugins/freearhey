@@ -1,14 +1,5 @@
 msgid ""
-msgstr ""
-"Project-Id-Version: enigma 2\n"
-"PO-Revision-Date: 2026-05-27 18:35+0000\n"
-"Last-Translator:  <EMAIL@ADDRESS>\n"
-"Language-Team: Italian <tp@lists.linux.it>\n"
-"Language: it\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ASCII\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: enigma 2\nPO-Revision-Date: 2026-05-27 18:35+0000\nLast-Translator:  <EMAIL@ADDRESS>\nLanguage-Team: Italian <tp@lists.linux.it>\nLanguage: it\nPlural-Forms: nplurals=2; plural=(n != 1);\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 msgid "Back"
 msgstr "Indietro"
@@ -23,7 +14,7 @@ msgid "Download Error"
 msgstr "Errore di download"
 
 msgid "Exit"
-msgstr "Uscita"
+msgstr "Esci"
 
 msgid "Export"
 msgstr "Esportare"
@@ -32,7 +23,7 @@ msgid "Please install SubSupport Plugins"
 msgstr "Installa i plugin SubSupport"
 
 msgid "Search"
-msgstr "Ricerca"
+msgstr "Cerca"
 
 msgid "Update Aborted!"
 msgstr "Aggiornamento interrotto!"

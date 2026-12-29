@@ -123,3 +123,9 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Plugin files and hand-corrected translations: always in the repository
+!/usr/lib/
+!**/locale/overrides/
+!**/locale/overrides/*.po
+!**/locale/translate_config.json
