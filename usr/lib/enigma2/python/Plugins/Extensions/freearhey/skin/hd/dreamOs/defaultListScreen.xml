@@ -1,6 +1,6 @@
 <screen name="freearhey" position="center,center" size="1280,720" title="..::freearhey::.." flags="wfNoBorder">
-	<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/main_opaque.png" position="0,0" size="1280,720" scale="stretch" zPosition="1" alphatest="off" />
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/icon_300x300.png" position="933,160" size="300,300" scale="stretch" zPosition="4" alphatest="on" transparent="1" />
+	<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/main.png" position="0,0" size="1280,720" scale="stretch" zPosition="1" alphatest="off" />
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/icon.png" position="933,160" size="300,300" scale="stretch" zPosition="4" alphatest="on" transparent="1" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/plugin.png" position="146,17" size="106,46" scale="stretch" zPosition="5" alphatest="blend" transparent="0" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/PayPal.png" position="821,581" size="104,50" scale="stretch" zPosition="5" alphatest="on" />
     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/freearhey/skin/pic/qr-code.png" position="826,482" size="93,93" scale="stretch" zPosition="2" alphatest="on" />
