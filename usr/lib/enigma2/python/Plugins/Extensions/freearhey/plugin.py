@@ -47,6 +47,7 @@ from os.path import isdir
 from . import _, isDreamOS, paypal, __version__
 from .lib import Utils
 from .lib import html_conv
+from .lib import lists
 from .lib.Console import Console as xConsole
 
 # 30/08/2023 update
@@ -572,6 +573,11 @@ class main23(Screen):
         self.timer.start(100, True)
         self.onLayoutFinish.append(self.layoutFinished)
 
+    def show_name(self):
+        """The selected row's name; an empty list has none."""
+        current = self['menulist'].getCurrent()
+        self['name'].setText(str(current[0][0]) if current else '')
+
     def layoutFinished(self):
         payp = paypal()
         self["paypal"].setText(payp)
@@ -579,128 +585,17 @@ class main23(Screen):
 
     def updateMenuList(self):
         self.menu_list = []
-        items = []
-        if Utils.check(self.url):
-            try:
-                req = Request(self.url)
-                req.add_header(
-                    'User-Agent',
-                    'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-GB; rv:1.8.1.14) Gecko/20080404 Firefox/2.0.0.14')
-                r = urlopen(req, None, 15)
-                link = r.read()
-                r.close()
-                content = link
-                if str(type(content)).find('bytes') != -1:
-                    try:
-                        content = content.decode("utf-8")
-                    except Exception as e:
-                        print("Error: %s." % e)
-                n1 = content.find('left">Category', 0)
-                n2 = content.find('left">Language', n1)
-                n3 = content.find('left">Country', n2)
-                n4 = content.find('left">Region', n3)
-                n5 = content.find("</tbody>", n4)
-                if "Category" in self.name:
-                    item = ' All###https://iptv-org.github.io/iptv/index.category.m3u'
-                    if item not in items:
-                        items.append(item)
-                    content2 = content[n1:n2]
-                    regexcat = '<tr><td>(.+?)<.*?<code>(.+?)</code'
-                    match = re.compile(regexcat, re.DOTALL).findall(content2)
-                    for name, url in match:
-                        if 'Channels' in name:
-                            continue
-                        a = '+18', 'adult', 'Adult', 'Xxx', 'XXX', 'hot', 'porn', 'sex', 'xxx', 'Sex', 'Porn'
-                        if any(s in str(name).lower() for s in a):
-                            continue
-                        name = name.replace(
-                            '<g-emoji class="g-emoji" alias="',
-                            '').replace(
-                            '      ',
-                            '').replace(
-                            '%20',
-                            ' ')
-                        item = name + "###" + url + '\n'
-                        if item not in items:
-                            items.append(item)
-                elif "Language" in self.name:
-                    item = ' All###https://iptv-org.github.io/iptv/index.language.m3u'
-                    if item not in items:
-                        items.append(item)
-                    content2 = content[n2:n3]
-                    regexcat = 'align="left">(.+?)</td.*?<code>(.+?)</code'
-                    match = re.compile(regexcat, re.DOTALL).findall(content2)
-                    for name, url in match:
-                        if 'Channels' in name:
-                            continue
-                        a = '+18', 'adult', 'Adult', 'Xxx', 'XXX', 'hot', 'porn', 'sex', 'xxx', 'Sex', 'Porn'
-                        if any(s in str(name).lower() for s in a):
-                            continue
-                        name = name.replace('%20', ' ')
-                        item = name + "###" + url + '\n'
-                        if item not in items:
-                            items.append(item)
-
-                elif "Country" in self.name:
-                    item = ' All###https://iptv-org.github.io/iptv/index.country.m3u'
-                    if item not in items:
-                        items.append(item)
-                    content2 = content[n3:n4]
-                    regexcat = '<tr><td>(.+?)</td><td.*?<code>(.+?)</code'
-                    match = re.compile(regexcat, re.DOTALL).findall(content2)
-                    for name, url in match:
-                        if 'Channels' in name:
-                            continue
-                        a = '+18', 'adult', 'Adult', 'Xxx', 'XXX', 'hot', 'porn', 'sex', 'xxx', 'Sex', 'Porn'
-                        if any(s in str(name).lower() for s in a):
-                            continue
-                        name = name.replace(
-                            '<g-emoji class="g-emoji" alias="',
-                            '').replace(
-                            '      ',
-                            '').replace(
-                            '%20',
-                            ' ')
-                        item = name + "###" + url + '\n'
-                        if item not in items:
-                            items.append(item)
-                elif "Region" in self.name:
-                    item = ' All###https://iptv-org.github.io/iptv/index.region.m3u'
-                    if item not in items:
-                        items.append(item)
-                    content2 = content[n4:n5]
-                    regexcat = 'align="left">(.+?)<.*?code>(.+?)</code'
-                    match = re.compile(regexcat, re.DOTALL).findall(content2)
-                    for name, url in match:
-                        if 'Channels' in name:
-                            continue
-                        a = '+18', 'adult', 'Adult', 'Xxx', 'XXX', 'hot', 'porn', 'sex', 'xxx', 'Sex', 'Porn'
-                        if any(s in str(name).lower() for s in a):
-                            continue
-                        name = name.replace(
-                            '<g-emoji class="g-emoji" alias="',
-                            '').replace(
-                            '      ',
-                            '').replace(
-                            '%20',
-                            ' ')
-                        item = name + "###" + url + '\n'
-                        if item not in items:
-                            items.append(item)
-                items.sort()
-                for item in items:
-                    name = item.split("###")[0]
-                    url = item.split("###")[1]
-                    name = name.capitalize()
-
-                    self.menu_list.append(show_(name, url))
-                    self['menulist'].l.setList(self.menu_list)
-                auswahl = self['menulist'].getCurrent()[0][0]
-                self['name'].setText(str(auswahl))
-            except Exception as e:
-                print('error ', e)
+        try:
+            for name, url in lists.playlists(self.name):
+                self.menu_list.append(show_(name, url))
+        except Exception as e:
+            print('error ', e)
+        self['menulist'].l.setList(self.menu_list)
+        self.show_name()
 
     def ok(self):
+        if not self['menulist'].getCurrent():
+            return
         name = self['menulist'].getCurrent()[0][0]
         url = self['menulist'].getCurrent()[0][1]
         self.session.open(selectplay3, name, url)
@@ -708,23 +603,19 @@ class main23(Screen):
     def up(self):
 
         self[self.currentList].up()
-        auswahl = self['menulist'].getCurrent()[0][0]
-        self['name'].setText(str(auswahl))
+        self.show_name()
 
     def down(self):
         self[self.currentList].down()
-        auswahl = self['menulist'].getCurrent()[0][0]
-        self['name'].setText(str(auswahl))
+        self.show_name()
 
     def left(self):
         self[self.currentList].pageUp()
-        auswahl = self['menulist'].getCurrent()[0][0]
-        self['name'].setText(str(auswahl))
+        self.show_name()
 
     def right(self):
         self[self.currentList].pageDown()
-        auswahl = self['menulist'].getCurrent()[0][0]
-        self['name'].setText(str(auswahl))
+        self.show_name()
 
     def message2(self, answer=None):
         if answer is None:
@@ -882,6 +773,11 @@ class selectplay3(Screen):
             self.onLayoutFinish.append(self.updateMenuList)
         self.onLayoutFinish.append(self.layoutFinished)
 
+    def show_name(self):
+        """The selected row's name; an empty list has none."""
+        current = self['menulist'].getCurrent()
+        self['name'].setText(str(current[0][0]) if current else '')
+
     def layoutFinished(self):
         payp = paypal()
         self["paypal"].setText(payp)
@@ -928,8 +824,7 @@ class selectplay3(Screen):
                             name = country + ' | ' + name
                             self.menu_list.append(show_(name, url))
                         self['menulist'].l.setList(self.menu_list)
-                    auswahl = self['menulist'].getCurrent()[0][0]
-                    self['name'].setText(str(auswahl))
+                    self.show_name()
             except Exception as e:
                 print('error ', e)
         else:
@@ -992,8 +887,7 @@ class selectplay3(Screen):
                     name = name.capitalize()
                     self.menu_list.append(show_(name, url))
                 self['menulist'].l.setList(self.menu_list)
-                auswahl = self['menulist'].getCurrent()[0][0]
-                self['name'].setText(str(auswahl))
+                self.show_name()
             except Exception as e:
                 print('exception error II ', e)
 
@@ -1038,8 +932,7 @@ class selectplay3(Screen):
                     name = name.capitalize()
                     self.menu_list.append(show_(name, url))
                 self['menulist'].l.setList(self.menu_list)
-                auswahl = self['menulist'].getCurrent()[0][0]
-                self['name'].setText(str(auswahl))
+                self.show_name()
             except Exception as e:
                 print('exception error ', e)
 
@@ -1066,23 +959,19 @@ class selectplay3(Screen):
 
     def up(self):
         self[self.currentList].up()
-        auswahl = self['menulist'].getCurrent()[0][0]
-        self['name'].setText(str(auswahl))
+        self.show_name()
 
     def down(self):
         self[self.currentList].down()
-        auswahl = self['menulist'].getCurrent()[0][0]
-        self['name'].setText(str(auswahl))
+        self.show_name()
 
     def left(self):
         self[self.currentList].pageUp()
-        auswahl = self['menulist'].getCurrent()[0][0]
-        self['name'].setText(str(auswahl))
+        self.show_name()
 
     def right(self):
         self[self.currentList].pageDown()
-        auswahl = self['menulist'].getCurrent()[0][0]
-        self['name'].setText(str(auswahl))
+        self.show_name()
 
 
 class TvInfoBarShowHide():

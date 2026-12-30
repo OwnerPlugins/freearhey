@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version='3.4'
-changelog='Fixed flickering on OpenPLi; original pictures restored'
+version='3.5'
+changelog='- Countries, languages, categories and regions are back (iptv-org moved its list)'
 
 TMPPATH=/tmp/freearhey-install
 FILEPATH=/tmp/freearhey-main.tar.gz
