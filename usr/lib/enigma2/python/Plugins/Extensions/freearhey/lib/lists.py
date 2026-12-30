@@ -15,7 +15,10 @@ except ImportError:
 BASE = "https://iptv-org.github.io/iptv/"
 SOURCE = "https://raw.githubusercontent.com/iptv-org/iptv/master/docs/en/playlists.md"
 # The same list, saved with the plugin: used when the page cannot be read
-SAVED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "playlists.json")
+SAVED = os.path.join(
+    os.path.dirname(
+        os.path.abspath(__file__)),
+    "playlists.json")
 KINDS = {
     "Category": "categories",
     "Language": "languages",
@@ -47,7 +50,8 @@ def parse(text):
         # no list mark and no flag: the fonts of the receiver have no flags
         name = _START.sub("", name).strip()
         entry = [name, link.group(2)]
-        if name and link.group(2) != "xxx" and entry not in found[link.group(1)]:
+        if name and link.group(
+                2) != "xxx" and entry not in found[link.group(1)]:
             found[link.group(1)].append(entry)
     return found
 
